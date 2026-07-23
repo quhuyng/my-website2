@@ -21,22 +21,6 @@ const goodSkills = skills.filter(skill => skill.level === "Khá");
 
 console.log(goodSkills);
 
-const skillsList = document.getElementById("skills-list");
-
-skills.forEach(skill => {
-
-    const card = document.createElement("article");
-    card.className = "card";
-
-    card.innerHTML = `
-        <h3>${skill.name}</h3>
-        <p>Mức độ: ${skill.level}</p>
-    `;
-
-    skillsList.appendChild(card);
-
-});
-
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
@@ -86,46 +70,37 @@ if (contactForm) {
 const loadSkills = async () => {
 
     const skillsList = document.getElementById("skills-list");
+    if (!skillsList) return;
     const errorMessage = document.getElementById("error-message");
-
     try {
-
         const response = await fetch("js/data.json");
-
         if (!response.ok) {
             throw new Error("Không thể tải file dữ liệu.");
         }
-
         const skills = await response.json();
-
-        if (!skillsList) return;
-
         skillsList.innerHTML = "";
-        errorMessage.textContent = "";
-
+        if (errorMessage) {
+            errorMessage.textContent = "";
+        }
         skills.forEach(skill => {
-
             const card = document.createElement("article");
             card.className = "card";
-
             card.innerHTML = `
                 <h3>${skill.name}</h3>
                 <p>Mức độ: ${skill.level}</p>
                 <p>${skill.description}</p>
             `;
-
             skillsList.appendChild(card);
         });
-
     } catch (error) {
-        console.error("Lỗi:", error);
+        console.error(error);
         if (errorMessage) {
-            errorMessage.textContent = "Không thể tải dữ liệu kỹ năng. Vui lòng thử lại sau.";
+            errorMessage.textContent =
+                "Không thể tải dữ liệu kỹ năng. Vui lòng thử lại sau.";
         }
-
     }
-
 };
+
 loadSkills();
 
 const themeButton = document.getElementById("theme-toggle");
