@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Quang Huy - Liên hệ</title>
+</head>
+<body>
+<header>
+    <div class="navbar">
+        <div class="logo">Nguyễn Quang Huy</div>
+        <nav class="nav-links">
+    <h1>Form liên hệ</h1>
+    <nav>
+        <a href="index.html">Trang chủ</a>
+        <a href="about.html">Giới thiệu</a>
+        <a href="contact.html">Liên hệ</a>
+    </nav>
+</header>
+
+    <section id="contact">
+    <h2>Liên hệ với tôi</h2>
+    <form action="#" method="post">
+        <p>
+            <label for="fullname">Họ và tên:</label><br>
+            <input
+                type="text"
+                id="fullname"
+                name="fullname"
+                placeholder="Nhập họ và tên"
+                required
+                pattern="[A-Za-zÀ-ỹ\s]{3,50}">
+        </p>
+
+        <p>
+            <label for="email">Email:</label><br>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="example@gmail.com"
+                required>
+        </p>
+
+        <p>
+            <label for="phone">Số điện thoại:</label><br>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="0912345678"
+                pattern="[0-9]{10}"
+                required>
+        </p>
+
+        <p>
+            <label for="birthday">Ngày sinh:</label><br>
+            <input
+                type="date"
+                id="birthday"
+                name="birthday"
+                required>
+        </p>
+
+        <p>
+            <label for="message">Nội dung:</label><br>
+            <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Nhập nội dung liên hệ..."
+                required></textarea>
+        </p>
+
+        <button type="submit">Gửi liên hệ</button>
+        <button type="reset">Xóa</button>
+
+    </form>
+</section>
+</body>
+</html>
