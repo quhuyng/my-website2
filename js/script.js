@@ -83,22 +83,71 @@ if (contactForm) {
     });
 }
 
-const renderSkills = () => {
+const loadSkills = async () => {
+
     const skillsList = document.getElementById("skills-list");
+    const errorMessage = document.getElementById("error-message");
 
-    if (!skillsList) return;
+    try {
 
-    skills.forEach(skill => {
-        const card = document.createElement("article");
-        card.className = "card";
+        const response = await fetch("js/data.json");
 
-        card.innerHTML = `
-            <h3>${skill.name}</h3>
-            <p>Mức độ: ${skill.level}</p>
-        `;
+        if (!response.ok) {
+            throw new Error("Không thể tải file dữ liệu.");
+        }
 
-        skillsList.appendChild(card);
-    });
+        const skills = await response.json();
+
+        if (!skillsList) return;
+
+        skillsList.innerHTML = "";
+        errorMessage.textContent = "";
+
+        skills.forEach(skill => {
+
+            const card = document.createElement("article");
+            card.className = "card";
+
+            card.innerHTML = `
+                <h3>${skill.name}</h3>
+                <p>Mức độ: ${skill.level}</p>
+                <p>${skill.description}</p>
+            `;
+
+            skillsList.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Lỗi:", error);
+        if (errorMessage) {
+            errorMessage.textContent = "Không thể tải dữ liệu kỹ năng. Vui lòng thử lại sau.";
+        }
+
+    }
+
 };
+loadSkills();
 
-renderSkills();
+const themeButton = document.getElementById("theme-toggle");
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark-mode");
+    themeButton.textContent = "☀️ Light Mode";
+}
+
+themeButton.addEventListener("click", () => {
+
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+
+        localStorage.setItem("theme", "dark");
+        themeButton.textContent = "☀️ Light Mode";
+
+    } else {
+
+        localStorage.setItem("theme", "light");
+        themeButton.textContent = "🌙 Dark Mode";
+
+    }
+
+});

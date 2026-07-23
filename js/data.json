@@ -1,0 +1,17 @@
+[
+    {
+        "name": "HTML5",
+        "level": "Khá",
+        "description": "Xây dựng giao diện bằng Semantic HTML5"
+    },
+    {
+        "name": "CSS3 / SCSS",
+        "level": "Khá",
+        "description": "Thiết kế giao diện Responsive"
+    },
+    {
+        "name": "JavaScript",
+        "level": "Khá",
+        "description": "Lập trình DOM và xử lý sự kiện"
+    }
+]
